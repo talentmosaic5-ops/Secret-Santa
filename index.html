@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#8b1220; --red-d:#5c0a15; --green:#0e5a3a; --green-d:#073823;
+  --gold:#f0c04f; --gold-d:#c9962b; --cream:#fff4dc; --ink:#3a1a12;
+  --pad: max(16px, env(safe-area-inset-left));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--cream); font-size:17px; line-height:1.4;
+  background:radial-gradient(ellipse at 50% -10%, #b3202f 0%, var(--red) 35%, var(--red-d) 70%, #2a0509 100%) fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 120%, rgba(14,90,58,.75), transparent 60%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;pointer-events:none;display:flex;justify-content:space-around;padding:0 4px}
+#lights::before{content:"";position:absolute;left:-5%;right:-5%;top:-14px;height:34px;border-bottom:2px solid #1b0a0a;border-radius:0 0 50% 50%/0 0 100% 100%}
+#lights i{position:relative;top:14px;width:11px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:twinkle 1.8s ease-in-out infinite}
+#lights i:nth-child(4n+1){background:#ff4d5e;box-shadow:0 0 12px 4px #ff4d5e99}
+#lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 12px 4px #f0c04f99;animation-delay:.45s}
+#lights i:nth-child(4n+3){background:#3ddc97;box-shadow:0 0 12px 4px #3ddc9799;animation-delay:.9s}
+#lights i:nth-child(4n+4){background:var(--cream);box-shadow:0 0 12px 4px #fff4dc88;animation-delay:1.35s}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.88)}}
+#app{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:62px var(--pad) 60px}
+h1,h2,h3{font-family:'Mountains of Christmas',cursive;color:var(--gold);margin:0 0 6px;text-shadow:0 2px 0 #00000055,0 0 18px #f0c04f44;line-height:1.1}
+h1{font-size:44px;text-align:center}
+h2{font-size:30px}
+h3{font-size:23px}
+.sub{text-align:center;opacity:.9;margin:0 0 20px}
+.card{background:linear-gradient(160deg,#fff7e6,var(--cream));color:var(--ink);border-radius:22px;padding:18px;margin:16px 0;
+  box-shadow:0 10px 30px #0006,inset 0 0 0 3px #f0c04f66;position:relative}
+.card h2,.card h3{color:var(--red);text-shadow:none}
+.card.green{background:linear-gradient(160deg,#17754c,var(--green-d));color:var(--cream);box-shadow:0 10px 30px #0006,inset 0 0 0 3px #f0c04f88}
+.card.green h2,.card.green h3{color:var(--gold);text-shadow:0 2px 0 #0005}
+label{display:block;font-weight:800;margin:12px 0 5px;font-size:15px}
+input[type=text],input[type=number],input[type=date],textarea,select{
+  width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid #d9c08a;background:#fffdf6;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 4px #0e5a3a33}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{display:block;width:100%;font:inherit;font-weight:800;font-size:19px;padding:15px 18px;border:0;border-radius:18px;cursor:pointer;
+  color:#3a1a00;background:linear-gradient(180deg,#ffd978,var(--gold-d));box-shadow:0 5px 0 #8a6416,0 10px 18px #0005;margin:14px 0 8px;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8a6416,0 4px 10px #0005}
+.btn.green{color:var(--cream);background:linear-gradient(180deg,#1f9a63,var(--green));box-shadow:0 5px 0 #063a24,0 10px 18px #0005}
+.btn.red{color:var(--cream);background:linear-gradient(180deg,#c42a3b,var(--red));box-shadow:0 5px 0 #4a0710,0 10px 18px #0005}
+.btn.small{display:inline-block;width:auto;font-size:15px;padding:9px 14px;margin:4px 6px 4px 0;border-radius:14px;box-shadow:0 3px 0 #8a6416}
+.btn.small.green{box-shadow:0 3px 0 #063a24}.btn.small.red{box-shadow:0 3px 0 #4a0710}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:2px dashed currentColor;font-size:16px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--green);color:var(--cream);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip.red{background:var(--red)}
+.chip button{all:unset;cursor:pointer;font-weight:800;opacity:.8}
+.hint{font-size:14px;opacity:.8;margin:6px 0 0}
+.error{background:#ffe3e0;border:2px solid var(--red);color:#5c0a15;border-radius:16px;padding:14px;margin:14px 0;font-weight:600}
+.error b{display:block;margin-bottom:4px;font-size:18px}
+.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px dotted #d9c08a;flex-wrap:wrap}
+.person:last-child{border:0}
+.person .nm{flex:1 1 100%;font-weight:800;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#e9dcc0;color:#6b5320}
+.badge.on{background:#c9f2dc;color:#0b5a37}
+.code{font-family:ui-monospace,monospace;background:#f3e6c4;padding:2px 8px;border-radius:8px;font-size:14px;color:var(--ink)}
+.copybox{width:100%;margin-top:6px;font-size:13px!important;padding:8px 10px!important}
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#7a1020ee,#1a0307f5);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.shuf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:420px;margin:18px 0}
+.shuf span{background:var(--cream);color:var(--red);font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 0 var(--gold-d);animation:jig .25s infinite alternate}
+.shuf span:nth-child(odd){animation-delay:.12s}
+@keyframes jig{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(5px) rotate(4deg)}}
+/* gift box */
+.gift{position:relative;width:180px;height:190px;margin:10px auto 6px;cursor:pointer;transition:transform .2s}
+.gift:hover{transform:scale(1.03)}
+.gift .base{position:absolute;bottom:0;left:10px;right:10px;height:120px;background:linear-gradient(90deg,#a3121f,#d52b3c 50%,#a3121f);border-radius:8px;box-shadow:0 12px 24px #0007}
+.gift .base::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#d9a52f,#ffe08a,#d9a52f)}
+.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:46px;background:linear-gradient(90deg,#8e0f1b,#cc2335 50%,#8e0f1b);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s;transform-origin:left bottom;z-index:2}
+.gift .lid::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#d9a52f,#ffe08a,#d9a52f)}
+.gift .bow{position:absolute;left:50%;top:-30px;margin-left:-30px;font-size:54px;line-height:1;z-index:3;filter:drop-shadow(0 3px 0 #0005)}
+.gift .glow{position:absolute;left:20px;right:20px;bottom:100px;height:20px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 60px 40px #ffd97877;opacity:0;transition:opacity .5s}
+.gift.shake{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.gift.open .lid{transform:translate(30px,-90px) rotate(32deg);opacity:0}
+.gift.open .bow{transform:translate(40px,-110px) rotate(25deg);opacity:0;transition:all .7s}
+.gift.open .glow{opacity:1}
+.tap{animation:pulse 1.3s infinite;font-weight:800}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
+.reveal-name{font-family:'Mountains of Christmas',cursive;font-size:46px;color:var(--gold);text-shadow:0 3px 0 #0006,0 0 24px #f0c04f;animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.match-card{text-align:center}
+.match-card .for{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;opacity:.85}
+.wish{list-style:none;padding:0;margin:10px 0 0;text-align:left}
+.wish li{background:#ffffff18;border-radius:12px;padding:10px 14px;margin:6px 0;font-weight:700}
+.wish li::before{content:"🎁 "}
+.card:not(.green) .wish li{background:#f4e8c8}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.meta span{background:#00000033;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+/* notes */
+.notes{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.note{background:#fffbe9;color:var(--ink);padding:14px 16px 16px;border-radius:4px 4px 14px 4px;max-width:88%;box-shadow:0 6px 14px #0005;position:relative;
+  animation:slip .8s cubic-bezier(.2,.9,.3,1.1) both;font-weight:600;
+  background-image:repeating-linear-gradient(transparent,transparent 25px,#e7d7a8 26px)}
+.note small{display:block;font-size:12px;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.note.l{align-self:flex-start;transform:rotate(-1.6deg)}
+.note.r{align-self:flex-end;transform:rotate(1.4deg);background-color:#e9ffe9;color:#073823}
+.note::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:14px;margin-left:-23px;background:#f0c04fbb;transform:rotate(-3deg);border-radius:2px}
+@keyframes slip{from{transform:translateY(60px) scale(.9);opacity:0}}
+.door{border-bottom:5px solid #00000055;margin-top:6px}
+.idea{background:#ffffff1c;border-radius:14px;padding:12px 14px;margin:8px 0}
+.idea b{color:var(--gold)}
+.spinner{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drum{font-size:90px;animation:drum .12s infinite alternate}
+@keyframes drum{from{transform:rotate(-10deg) scale(1)}to{transform:rotate(10deg) scale(1.08)}}
+.pair{display:flex;flex-direction:column;gap:6px;align-items:center}
+.pair .a,.pair .b{font-family:'Mountains of Christmas',cursive;font-size:44px;color:var(--gold);animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+.pair .arrow{font-size:30px;animation:pop .9s both}
+.confetti{position:fixed;top:40%;left:50%;width:10px;height:14px;z-index:60;pointer-events:none;animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.foot{text-align:center;font-size:13px;opacity:.7;margin-top:26px}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){#lights i,.tap,.shuf span,.drum{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="lights"></div>
+<div id="app"><h1>🎅 Secret Santa</h1><p class="sub">Warming up the workshop…</p></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- tiny helpers ---------- */
+const app = document.getElementById('app');
+const h = (tag, attrs, ...kids) => {
+  const el = document.createElement(tag);
+  for (const k in (attrs||{})) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+};
+const mount = (...nodes) => { app.replaceChildren(...nodes.flat().filter(Boolean)); window.scrollTo(0,0); };
+const money = n => '₹' + Number(n||0).toLocaleString('en-IN');
+const fmtDate = d => { if(!d) return ''; const x = new Date(d+'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}); };
+const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
+const genToken = () => { const b = new Uint8Array(12); crypto.getRandomValues(b); return Array.from(b, x => ALPHA[x % ALPHA.length]).join(''); };
+const niceCode = t => t.match(/.{1,4}/g).join('-');
+const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+
+/* ---------- snow + lights ---------- */
+(function(){
+  const L = document.getElementById('lights');
+  const n = Math.max(8, Math.floor(window.innerWidth / 38));
+  for (let i=0;i<n;i++) L.append(document.createElement('i'));
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let w, hh, flakes = [];
+  const size = () => { w = c.width = innerWidth; hh = c.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  for (let i=0;i<90;i++) flakes.push({x:Math.random()*w,y:Math.random()*hh,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
+  let t = 0;
+  (function tick(){
+    t += .01; x.clearRect(0,0,w,hh); x.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes){
+      f.y += f.s; f.x += Math.sin(t + f.d) * .6;
+      if (f.y > hh + 5){ f.y = -5; f.x = Math.random()*w; }
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.3); x.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+function confetti(n=44){
+  const cols = ['#f0c04f','#ff4d5e','#3ddc97','#fff4dc'];
+  for (let i=0;i<n;i++){
+    const e = h('div',{class:'confetti'});
+    e.style.background = cols[i%4];
+    e.style.setProperty('--x', (Math.random()*440-220)+'px');
+    e.style.setProperty('--y', (Math.random()*-300+120)+'px');
+    e.style.setProperty('--r', (Math.random()*720)+'deg');
+    document.body.append(e); setTimeout(()=>e.remove(), 1700);
+  }
+}
+
+/* ---------- Supabase backend (RPC only: the tables themselves are locked) ---------- */
+const SUPABASE_URL = 'https://godpinqkpozekgqpnpyq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Shacm6IUmBvqYLSDEjIzCQ_cLWLylNO'; // publishable key: safe in the browser
+const AI_ENABLED = false; // set true after deploying the "ss-ai" edge function (see README)
+async function rpc(fn, args){
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method:'POST',
+    headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify(args || {})
+  });
+  const text = await r.text();
+  let body = null; try { body = text ? JSON.parse(text) : null; } catch(e){}
+  if (!r.ok) { const err = new Error((body && (body.message||body.hint)) || ('HTTP '+r.status)); err.code = body && body.message; throw err; }
+  return body;
+}
+// host credentials live only in this browser
+const HOST_KEY = 'secret-santa-host';
+const loadHost = () => { try { return JSON.parse(localStorage.getItem(HOST_KEY)||'null'); } catch(e){ return null; } };
+const saveHost = v => { try { localStorage.setItem(HOST_KEY, JSON.stringify(v)); } catch(e){} };
+const clearHost = () => { try { localStorage.removeItem(HOST_KEY); } catch(e){} };
+
+let timers = [];
+const clearWatch = () => { timers.forEach(clearInterval); timers = []; };
+const poll = (fn, ms) => { fn(); timers.push(setInterval(() => { if (!document.hidden) fn(); }, ms)); };
+
+/* ---------- AI (Supabase edge function "ss-ai" -> Claude) ---------- */
+async function ai(kind, token, text){
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/ss-ai`, {
+    method:'POST',
+    headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify({kind, token, text})
+  });
+  if (!r.ok) throw new Error('ai '+r.status);
+  return await r.json();
+}
+
+/* =====================================================
+   ROUTER
+===================================================== */
+const baseUrl = () => location.href.split('#')[0];
+async function route(){
+  clearWatch();
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (hash.startsWith('gift-')) return participantView(hash.slice(5).toLowerCase().replace(/[^a-z0-9]/g,''));
+  if (loadHost()) return hostView();
+  return landing();
+}
+addEventListener('hashchange', route);
+
+function landing(msg){
+  const inp = h('input',{type:'text',placeholder:'e.g. abcd-efgh-jkmn',autocomplete:'off',autocapitalize:'off'});
+  const go = () => { const t = inp.value.toLowerCase().replace(/[^a-z0-9]/g,''); if (t.length < 6) return; location.hash = 'gift-' + t; };
+  inp.addEventListener('keydown', e => e.key === 'Enter' && go());
+  const hostKeyIn = h('input',{type:'text',placeholder:'host key',autocomplete:'off'});
+  const restoreHost = () => { const [event,key] = hostKeyIn.value.trim().split('.'); if (!event||!key) return; saveHost({event,key}); hostView(); };
+  mount(
+    h('h1',{},'🎅 Secret Santa'),
+    h('p',{class:'sub'}, 'Shhh… this page is a secret.'),
+    msg && h('div',{class:'error'}, msg),
+    h('div',{class:'card'},
+      h('h2',{},'Got a secret link?'),
+      h('p',{}, 'Open the private link your host sent you. Or type your secret code here:'),
+      inp,
+      h('button',{class:'btn green',onclick:go},'🎁 Open my page')
+    ),
+    h('div',{class:'card'},
+      h('h3',{},'Hosting a draw?'),
+      h('button',{class:'btn red',onclick:()=>hostSetup()},'🎄 Start a new Secret Santa'),
+      h('p',{class:'hint'},'Already have a host key? Paste it to get your event back:'),
+      hostKeyIn,
+      h('button',{class:'btn small',onclick:restoreHost},'Restore my event')
+    ),
+    h('p',{class:'foot'},'Only you can see who you are gifting to.')
+  );
+}
+
+/* =====================================================
+   HOST: SETUP
+===================================================== */
+const setup = { name:'', budget:'', date:'', raw:'', blocks:[] };
+const parseNames = raw => {
+  const seen = new Set(), out = [];
+  raw.split(/[\n,;]+/).map(s => s.trim().replace(/\s+/g,' ')).filter(Boolean).forEach(n => {
+    const k = n.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(n); }
+  });
+  return out;
+};
+async function hostView(){
+  const creds = loadHost();
+  if (!creds) return hostSetup();
+  mount(h('h1',{},'🎅 Secret Santa'), h('p',{class:'sub'},'Checking the workshop…'));
+  let ov = null;
+  try { ov = await rpc('ss_host_overview', {p_event:creds.event, p_key:creds.key}); }
+  catch(e){ return mount(h('h1',{},'🎅 Secret Santa'), h('div',{class:'error'}, h('b',{},'Can’t reach the workshop'), 'Check your connection and reload.')); }
+  if (!ov) { clearHost(); return hostSetup(h('div',{class:'error'}, h('b',{},'That event is gone'), 'Let’s set up a fresh one.')); }
+  hostDrawn(creds, ov);
+}
+
+function hostSetup(err){
+  const nameIn = h('input',{type:'text',placeholder:'Office Secret Santa 🎄',value:setup.name});
+  const budgetIn = h('input',{type:'number',inputmode:'numeric',min:'1',placeholder:'500',value:setup.budget});
+  const dateIn = h('input',{type:'date',value:setup.date});
+  const namesIn = h('textarea',{placeholder:'Asha\nRohan\nMeera\nKabir\n(one per line, or separated by commas)'});
+  namesIn.value = setup.raw;
+  const count = h('p',{class:'hint'});
+  const selA = h('select'), selB = h('select');
+  const blockList = h('div',{class:'chips'});
+  const errBox = h('div');
+  const showErr = e => errBox.replaceChildren(e ? e : '');
+
+  const names = () => parseNames(namesIn.value);
+  function refresh(){
+    const ns = names();
+    count.textContent = ns.length ? `${ns.length} ${ns.length===1?'person':'people'} in the draw` + (ns.length<3?' — you need at least 3':'') : 'Paste your list above 👆';
+    const keep = new Set(ns.map(n=>n.toLowerCase()));
+    setup.blocks = setup.blocks.filter(([a,b]) => keep.has(a.toLowerCase()) && keep.has(b.toLowerCase()));
+    const fill = (s) => { const cur = s.value; s.replaceChildren(h('option',{value:''},'Pick a name'), ...ns.map(n => h('option',{value:n},n))); if (ns.includes(cur)) s.value = cur; };
+    fill(selA); fill(selB);
+    blockList.replaceChildren(...setup.blocks.map(([a,b],i) =>
+      h('span',{class:'chip red'}, `${a} ✕ ${b}`, h('button',{'aria-label':'Remove',onclick:()=>{setup.blocks.splice(i,1);refresh();}},'✕'))));
+  }
+  namesIn.addEventListener('input', () => { setup.raw = namesIn.value; refresh(); });
+  nameIn.addEventListener('input', () => setup.name = nameIn.value);
+  budgetIn.addEventListener('input', () => setup.budget = budgetIn.value);
+  dateIn.addEventListener('input', () => setup.date = dateIn.value);
+
+  const addBlock = () => {
+    const a = selA.value, b = selB.value;
+    if (!a || !b) return showErr(h('div',{class:'error'},'Pick two names to keep apart.'));
+    if (a === b) return showErr(h('div',{class:'error'},'Pick two different people.'));
+    if (setup.blocks.some(([x,y]) => (x===a&&y===b)||(x===b&&y===a))) return showErr(h('div',{class:'error'},'That pair is already blocked.'));
+    setup.blocks.push([a,b]); showErr(null); selA.value=''; selB.value=''; refresh();
+  };
+
+  const go = () => {
+    const ns = names();
+    const budget = Number(budgetIn.value);
+    if (!(budget > 0)) return showErr(h('div',{class:'error'},h('b',{},'Set a budget'),'How many rupees should each gift cost, at most?'));
+    if (!dateIn.value) return showErr(h('div',{class:'error'},h('b',{},'Pick a gift date'),'When will everyone swap gifts?'));
+    if (ns.length < 3) return showErr(h('div',{class:'error'},h('b',{},'Add more people'),'A Secret Santa needs at least 3 people.'));
+    showErr(null);
+    runDraw(nameIn.value.trim() || 'Secret Santa', budget, dateIn.value, ns, setup.blocks, showErr);
+  };
+
+  mount(
+    h('h1',{},'🎅 Secret Santa'),
+    h('p',{class:'sub'},'Set up the draw. Nobody — not even you — will see who got whom.'),
+    err,
+    h('div',{class:'card'},
+      h('h2',{},'1 · The party'),
+      h('label',{},'Event name'), nameIn,
+      h('div',{class:'row'},
+        h('div',{},h('label',{},'Budget (₹)'),budgetIn),
+        h('div',{},h('label',{},'Gift date'),dateIn))
+    ),
+    h('div',{class:'card'},
+      h('h2',{},'2 · Who’s playing?'),
+      h('p',{class:'hint'},'Paste all the names, one per line.'),
+      namesIn, count
+    ),
+    h('div',{class:'card'},
+      h('h2',{},'3 · Keep apart (optional)'),
+      h('p',{class:'hint'},'Couples, teammates… pick two people who must not draw each other.'),
+      h('div',{class:'row'}, selA, selB),
+      h('button',{class:'btn green small',onclick:addBlock},'+ Block this pair'),
+      blockList
+    ),
+    errBox,
+    h('button',{class:'btn red',onclick:go},'🎲 Run the draw'),
+    h('p',{class:'foot'},'Everyone gets their own private link after the draw.')
+  );
+  refresh();
+}
+
+/* ---------- the draw ---------- */
+function computeDraw(ns, blocks){
+  const n = ns.length, idx = new Map(ns.map((x,i)=>[x.toLowerCase(),i]));
+  const bad = Array.from({length:n},()=>new Set());
+  blocks.forEach(([a,b]) => { const i=idx.get(a.toLowerCase()), j=idx.get(b.toLowerCase()); if(i!=null&&j!=null){bad[i].add(j);bad[j].add(i);} });
+  const allowed = ns.map((_,i) => ns.map((_,j)=>j).filter(j => j!==i && !bad[i].has(j)));
+  const adj = allowed.map(a => shuffle([...a]));
+  const matchR = Array(n).fill(-1);
+  const tryK = (u, seen) => { for (const v of adj[u]) { if (seen[v]) continue; seen[v]=1; if (matchR[v]<0 || tryK(matchR[v],seen)) { matchR[v]=u; return true; } } return false; };
+  for (const u of shuffle([...Array(n).keys()])) {
+    if (!tryK(u, Array(n).fill(0))) {
+      // find the group of people that is squeezed into too few options
+      const S = [u], R = [], inS = new Set([u]), inR = new Set();
+      for (let q=0; q<S.length; q++) for (const v of allowed[S[q]]) if (!inR.has(v)) { inR.add(v); R.push(v); const w = matchR[v]; if (w>=0 && !inS.has(w)) { inS.add(w); S.push(w); } }
+      return {ok:false, S:S.map(i=>ns[i]), R:R.map(i=>ns[i])};
+    }
+  }
+  const assign = Array(n); matchR.forEach((u,v) => assign[u]=v);
+  return {ok:true, assign};
+}
+
+function explain(res){
+  const {S,R} = res;
+  if (R.length === 0) return `${list(S)} can’t give to anyone with the current rules — every possible person is blocked.`;
+  return `${list(S)} ${S.length===1?'can':'can all'} only give to ${list(R)} — that’s ${S.length} ${S.length===1?'person':'people'} for ${R.length} ${R.length===1?'spot':'spots'}. Someone would be left without a gift.`;
+}
+async function runDraw(name, budget, date, ns, blocks, showErr){
+  const res = computeDraw(ns, blocks);
+  if (!res.ok) {
+    return showErr(h('div',{class:'error'}, h('b',{},'Hmm, this draw can’t work 🎄'), explain(res), h('br'), h('br'), 'Please remove one of the blocked pairs involving these people, or add another person, then try again.'));
+  }
+  const idx = new Map(ns.map((x,i)=>[x.toLowerCase(),i+1]));
+  const pb = blocks.map(([a,b]) => [idx.get(a.toLowerCase()), idx.get(b.toLowerCase())]);
+  const shufBox = h('div',{class:'shuf'});
+  const ov = h('div',{class:'overlay'}, h('h2',{},'Shuffling the names…'), shufBox, h('p',{class:'sub'},'No peeking! 🙈'));
+  document.body.append(ov);
+  const tick = setInterval(() => shufBox.replaceChildren(...shuffle([...ns]).map(n => h('span',{},n))), 160);
+  let failed = null, out = null;
+  try {
+    // the pairing goes straight to the server and is not kept in the browser
+    [out] = await Promise.all([
+      rpc('ss_create_event', {p_name:name, p_budget:budget, p_date:date, p_names:ns, p_assign:res.assign.map(j=>j+1), p_blocks:pb}),
+      sleep(2600)
+    ]);
+    saveHost({event:out.event_id, key:out.host_key});
+  } catch(e){ failed = e; }
+  clearInterval(tick);
+  if (failed) { ov.remove(); return showErr(h('div',{class:'error'},h('b',{},'Couldn’t save the draw'),'Please check your connection and try again.')); }
+  const box = h('div',{class:'gift shake'}, h('div',{class:'glow'}), h('div',{class:'base'}), h('div',{class:'lid'}, h('div',{class:'bow'},'🎀')));
+  ov.replaceChildren(
+    h('h2',{},'The draw is sealed! 🔒'), box,
+    h('p',{class:'sub'},'Everyone now has a match. Not even you can see who got whom.'),
+    h('button',{class:'btn',style:'max-width:320px',onclick:()=>{ov.remove();confetti();hostView();}},'📬 Get the private links')
+  );
+  confetti();
+}
+
+/* =====================================================
+   HOST: AFTER THE DRAW
+===================================================== */
+function hostDrawn(creds, ov0){
+  const listBox = h('div');
+  const status = h('p',{class:'hint'});
+  const title = h('h1'), subtitle = h('p',{class:'sub'});
+  let people = ov0.people;
+  const copyText = async (text, holder) => {
+    try { await navigator.clipboard.writeText(text); status.textContent = 'Copied ✓'; setTimeout(()=>status.textContent='',1800); return; } catch(e){}
+    const i = h('input',{type:'text',class:'copybox',readonly:true,value:text}); holder.append(i); i.focus(); i.select();
+  };
+  const render = (o) => {
+    people = o.people;
+    title.textContent = '🎄 ' + o.event.name;
+    subtitle.textContent = `${money(o.event.budget)} budget · gifts on ${fmtDate(o.event.date)}`;
+    listBox.replaceChildren(...people.map(p => {
+      const holder = h('div',{style:'width:100%'});
+      const link = baseUrl() + '#gift-' + p.token;
+      return h('div',{class:'person'},
+        h('div',{class:'nm'}, h('span',{},p.name), h('span',{class:'badge'+(p.opened?' on':'')}, p.opened?'🎁 Opened':'Not opened')),
+        h('div',{},
+          h('button',{class:'btn small green',onclick:()=>copyText(link,holder)},'📋 Copy link'),
+          h('button',{class:'btn small',onclick:()=>copyText(p.name+': '+link,holder)},'Copy with name')),
+        h('div',{class:'hint',style:'flex:1 1 100%;margin:0'},'Code: ',h('span',{class:'code'},niceCode(p.token))),
+        holder);
+    }));
+  };
+  render(ov0);
+  poll(async () => { try { const o = await rpc('ss_host_overview', {p_event:creds.event, p_key:creds.key}); if (o) render(o); } catch(e){} }, 8000);
+
+  const allHolder = h('div');
+  const allBtn = h('button',{class:'btn green',onclick:()=>copyText(people.map(p=>`${p.name}: ${baseUrl()}#gift-${p.token}`).join('\n'), allHolder)},'📋 Copy everyone’s invite');
+  const resetBtn = h('button',{class:'btn ghost small',onclick:() => {
+    resetBtn.replaceWith(h('div',{class:'error'}, h('b',{},'Start over?'), 'This wipes the draw, all wishlists and all notes.', h('br'),
+      h('button',{class:'btn small red',onclick:wipe},'Yes, wipe it'), h('button',{class:'btn small ghost',onclick:()=>hostView()},'Keep it')));
+  }},'Start over');
+  async function wipe(){
+    try { await rpc('ss_reset', {p_event:creds.event, p_key:creds.key}); clearHost(); } catch(e){ return; }
+    hostView();
+  }
+
+  mount(
+    title, subtitle,
+    h('div',{class:'card'},
+      h('h2',{},'Private links'),
+      h('p',{class:'hint'},'Send each person their own link. Please don’t open anyone else’s — it would spoil the surprise!'),
+      listBox, status
+    ),
+    allBtn, allHolder,
+    h('div',{class:'card green'},
+      h('h2',{},'🥁 Reveal day'),
+      h('p',{},'On the big day, reveal who gave to whom — one pair at a time.'),
+      h('button',{class:'btn',onclick:()=>revealDay(creds)},'🥁 Reveal day')),
+    h('div',{class:'card'},
+      h('h3',{},'🔑 Your host key'),
+      h('p',{class:'hint'},'This browser remembers it. Keep a copy somewhere safe — it’s the only way to run Reveal day from another device.'),
+      h('div',{},h('span',{class:'code'},creds.event+'.'+creds.key)),
+      h('button',{class:'btn small',onclick:()=>copyText(creds.event+'.'+creds.key,allHolder)},'Copy host key')),
+    h('div',{style:'text-align:center;margin-top:20px'}, resetBtn)
+  );
+}
+
+async function revealDay(creds){
+  const ov = h('div',{class:'overlay'});
+  document.body.append(ov);
+  const close = () => ov.remove();
+  ov.replaceChildren(h('h2',{},'Opening the sealed envelopes…'), h('div',{class:'drum'},'🥁'));
+  let total = 0;
+  try { total = (await rpc('ss_reveal', {p_event:creds.event, p_key:creds.key, p_index:0})).total; }
+  catch(e){ ov.replaceChildren(h('div',{class:'error'},'Couldn’t open the envelopes.'), h('button',{class:'btn',onclick:close},'Close')); return; }
+  let k = 0;
+  ov.replaceChildren(
+    h('h2',{},'Reveal day! 🎉'), h('p',{class:'sub'},`${total} pairs to reveal. Ready?`),
+    h('button',{class:'btn',style:'max-width:320px',onclick:next},'🥁 First one!'),
+    h('button',{class:'btn ghost small',onclick:close},'Not yet'));
+  async function next(){
+    if (k >= total) return ov.replaceChildren(h('h2',{},'That’s everyone! 🎄'), h('p',{class:'sub'},'Merry Christmas, you lovely lot.'), h('button',{class:'btn',style:'max-width:320px',onclick:()=>{close();confetti(80);}},'Done'));
+    k++;
+    ov.replaceChildren(h('p',{class:'sub'},`Pair ${k} of ${total}`), h('div',{class:'drum'},'🥁'), h('h3',{},'Drumroll…'));
+    let p = null;
+    try { [p] = await Promise.all([rpc('ss_reveal', {p_event:creds.event, p_key:creds.key, p_index:k}), sleep(2400)]); } catch(e){}
+    if (!p) { k = total; return next(); }
+    ov.replaceChildren(
+      h('p',{class:'sub'},`Pair ${k} of ${total}`),
+      h('div',{class:'pair'}, h('div',{class:'a'},p.giver), h('div',{class:'arrow'},'🎁 gave to 🎁'), h('div',{class:'b'},p.receiver)),
+      h('button',{class:'btn',style:'max-width:320px',onclick:next},k<total?'Next pair ➜':'Finish'));
+    confetti();
+  }
+}
+
+/* =====================================================
+   PARTICIPANT
+===================================================== */
+async function participantView(token){
+  mount(h('h1',{},'🎁'), h('p',{class:'sub'},'Finding your gift…'));
+  let me = null;
+  try { me = token ? await rpc('ss_me', {p_token:token}) : null; } catch(e){}
+  if (!me) return landing('We couldn’t find that link. Check it, or type your code below.');
+  const evt = me.event, matchName = me.match.name;
+  let matchWl = me.match.wishlist || [];
+
+  const wlIns = [0,1,2].map(i => h('input',{type:'text',maxlength:'60',placeholder:['A cozy scarf','Spicy snacks','A good book'][i],value:(me.wishlist||[])[i]||''}));
+  const wlMsg = h('p',{class:'hint'});
+  const saveWl = async () => {
+    try { await rpc('ss_set_wishlist', {p_token:token, p_items:wlIns.map(i=>i.value.trim()).filter(Boolean).slice(0,3)}); wlMsg.textContent = 'Saved ✓ Your Santa can see this.'; }
+    catch(e){ wlMsg.textContent = 'Couldn’t save — try again in a moment.'; }
+  };
+
+  const matchWish = h('ul',{class:'wish'});
+  const renderMatch = () => {
+    matchWish.replaceChildren(...(matchWl.length ? matchWl.map(w => h('li',{},w)) : [h('li',{style:'opacity:.7;font-weight:600'},`${matchName} hasn’t added a wishlist yet. Try a hint! 😉`)]));
+  };
+
+  const ideasBox = h('div');
+  const ideasBtn = h('button',{class:'btn',onclick:async()=>{
+    ideasBtn.disabled = true; ideasBox.replaceChildren(h('p',{},h('span',{class:'spinner'},'🎄'),' Asking the elves…'));
+    try {
+      const r = await ai('ideas', token, '');
+      const arr = (r && r.ideas || []).slice(0,3);
+      if (!arr.length) throw new Error('empty');
+      ideasBox.replaceChildren(...arr.map(x => h('div',{class:'idea'}, h('b',{}, String(x.idea||'')), ' · ', String(x.price||''), h('br'), String(x.why||''))));
+    } catch(e){ ideasBox.replaceChildren(h('p',{class:'hint'},'The elves are napping. Try again in a moment!')); }
+    ideasBtn.disabled = false;
+  }},'💡 Gift ideas');
+  if (!AI_ENABLED) ideasBtn.style.display = 'none';
+
+  const hintIn = h('textarea',{placeholder:'e.g. “I’m the one who always steals the last biscuit…”',maxlength:'300'});
+  const hintMsg = h('p',{class:'hint'});
+  const sentBox = h('div',{class:'notes'});
+  const helpBtn = h('button',{class:'btn small green',onclick:async()=>{
+    const t = hintIn.value.trim();
+    if (!t) return hintMsg.textContent = 'Type a hint first, then I’ll jazz it up ✨';
+    helpBtn.disabled = true; hintMsg.textContent = 'Thinking up something sneaky…';
+    try {
+      const r = await ai('hint', token, t);
+      if (r && r.text) { hintIn.value = String(r.text).slice(0,300); hintMsg.textContent = 'Reworded! Edit it if you like, then slip it under the door.'; }
+      else throw new Error('empty');
+    } catch(e){ hintMsg.textContent = 'The elves are busy — try again in a moment.'; }
+    helpBtn.disabled = false;
+  }},'✨ Help me word this');
+  if (!AI_ENABLED) helpBtn.style.display = 'none';
+  const sendHint = async () => {
+    const t = hintIn.value.trim(); if (!t) return;
+    try { await rpc('ss_send_note', {p_token:token, p_body:t}); hintIn.value=''; hintMsg.textContent = 'Slipped under the door! 🚪✨'; refreshNotes(); }
+    catch(e){ hintMsg.textContent = 'Couldn’t send — try again in a moment.'; }
+  };
+
+  const inBox = h('div',{class:'notes'});
+  const replyIn = h('input',{type:'text',placeholder:'Reply to your Secret Santa…',maxlength:'300'});
+  async function sendReply(){
+    const t = replyIn.value.trim(); if (!t) return;
+    try { await rpc('ss_reply_note', {p_token:token, p_body:t}); replyIn.value=''; refreshNotes(); } catch(e){}
+  }
+  const replyWrap = h('div',{style:'display:none'}, replyIn, h('button',{class:'btn small',onclick:sendReply},'📨 Slip a reply under the door'));
+  const note = (cls, label, text) => h('div',{class:'note '+cls}, h('small',{},label), text);
+  let seen = '';
+  const renderNotes = (n) => {
+    const sig = JSON.stringify(n); if (sig === seen) return; seen = sig;
+    const mine = n.sent || [], got = n.received || [];
+    sentBox.replaceChildren(...(mine.length ? mine.map(m => m.side==='santa' ? note('r','You said…',m.body) : note('l',`${matchName} replied…`,m.body)) : [h('p',{class:'hint'},'Your notes will show up here.')]));
+    inBox.replaceChildren(...(got.length ? got.map(m => m.side==='santa' ? note('l','Your Secret Santa says…',m.body) : note('r','You replied…',m.body)) : [h('p',{class:'hint'},'Nothing yet… keep an eye on the door. 🚪👀')]));
+    replyWrap.style.display = got.some(m => m.side==='santa') ? 'block' : 'none';
+  };
+  async function refreshNotes(){ try { renderNotes(await rpc('ss_notes', {p_token:token})); } catch(e){} }
+  async function refreshMatch(){ try { const m = await rpc('ss_me', {p_token:token}); if (m) { matchWl = m.match.wishlist || []; renderMatch(); } } catch(e){} }
+
+  const matchPanel = h('div');
+  const showMatch = () => {
+    matchPanel.replaceChildren(
+      h('div',{class:'card green match-card'},
+        h('div',{class:'for'},'You are gifting to'),
+        h('div',{class:'reveal-name'},matchName),
+        h('div',{class:'meta'}, h('span',{},'💰 Up to '+money(evt.budget)), evt.date&&h('span',{},'📅 '+fmtDate(evt.date))),
+        h('h3',{style:'margin-top:16px;text-align:left'},`${matchName}’s wishlist`),
+        matchWish, ideasBtn, ideasBox));
+    renderMatch();
+  };
+  const box = h('div',{class:'gift'}, h('div',{class:'glow'}), h('div',{class:'base'}), h('div',{class:'lid'}, h('div',{class:'bow'},'🎀')));
+  const boxHint = h('p',{class:'tap sub'},'👆 Tap the box to open it');
+  let opened = false;
+  const openBox = async () => {
+    if (opened) return; opened = true;
+    box.classList.add('shake'); await sleep(520); box.classList.remove('shake'); box.classList.add('open'); confetti();
+    boxHint.remove(); await sleep(650); showMatch();
+    if (!me.opened) { try { await rpc('ss_mark_opened', {p_token:token}); me.opened = true; } catch(e){} }
+  };
+  box.addEventListener('click', openBox);
+  matchPanel.append(box, boxHint);
+
+  mount(
+    h('h1',{},'🎅 Hi, '+me.name+'!'),
+    h('p',{class:'sub'}, evt.name || 'Secret Santa'),
+    matchPanel,
+    h('div',{class:'card'},
+      h('h2',{},'🚪 Slip a hint under their door'),
+      h('p',{class:'hint'},`Send ${matchName} an anonymous hint or question. They’ll never know it’s you.`),
+      hintIn, hintMsg, helpBtn,
+      h('button',{class:'btn green',onclick:sendHint},'📨 Send anonymously'),
+      sentBox),
+    h('div',{class:'card green'},
+      h('h2',{},'🎅 Your Secret Santa says…'),
+      inBox, replyWrap),
+    h('div',{class:'card'},
+      h('h2',{},'📝 My wishlist'),
+      h('p',{class:'hint'},'Up to 3 things you’d love. Your Secret Santa can see them.'),
+      wlIns, h('button',{class:'btn small',onclick:saveWl},'Save wishlist'), wlMsg),
+    h('p',{class:'foot'},'🤫 This page is just for you. Don’t share your link!')
+  );
+  renderNotes({sent:[],received:[]}); renderMatch();
+  poll(refreshNotes, 5000);
+  timers.push(setInterval(() => { if (!document.hidden) refreshMatch(); }, 15000));
+}
+
+/* =====================================================
+   BOOT
+===================================================== */
+route();
+})();
+</script>
+</body>
+</html>
