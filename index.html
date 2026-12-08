@@ -6,129 +6,133 @@
 <title>Secret Santa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#8b1220; --red-d:#5c0a15; --green:#0e5a3a; --green-d:#073823;
-  --gold:#f0c04f; --gold-d:#c9962b; --cream:#fff4dc; --ink:#3a1a12;
+  --kraft:#E7D8BC; --kraft-2:#F3E9D3; --paper:#FFFBF2;
+  --red:#E2492B; --red-d:#AE301A; --green:#2F8A52; --green-d:#1D6137;
+  --blue:#8DB4DA; --pink:#F2A7C3; --gold:#D9A93B;
+  --ink:#241B16; --line:#D9C8A3;
   --pad: max(16px, env(safe-area-inset-left));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{
-  font-family:'Nunito',system-ui,sans-serif; color:var(--cream); font-size:17px; line-height:1.4;
-  background:radial-gradient(ellipse at 50% -10%, #b3202f 0%, var(--red) 35%, var(--red-d) 70%, #2a0509 100%) fixed;
+  font-family:'Inter',system-ui,sans-serif; color:var(--ink); font-size:17px; line-height:1.45;
+  background:
+    radial-gradient(circle at 12% 18%, #F7EEDB 0 46px, transparent 47px),
+    radial-gradient(circle at 88% 34%, #F7EEDB 0 34px, transparent 35px),
+    radial-gradient(circle at 20% 72%, #F7EEDB 0 28px, transparent 29px),
+    radial-gradient(circle at 82% 88%, #F7EEDB 0 52px, transparent 53px),
+    var(--kraft) fixed;
+  background-attachment:fixed;
   min-height:100vh; overflow-x:hidden;
 }
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse at 50% 120%, rgba(14,90,58,.75), transparent 60%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;pointer-events:none;display:flex;justify-content:space-around;padding:0 4px}
-#lights::before{content:"";position:absolute;left:-5%;right:-5%;top:-14px;height:34px;border-bottom:2px solid #1b0a0a;border-radius:0 0 50% 50%/0 0 100% 100%}
-#lights i{position:relative;top:14px;width:11px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:twinkle 1.8s ease-in-out infinite}
-#lights i:nth-child(4n+1){background:#ff4d5e;box-shadow:0 0 12px 4px #ff4d5e99}
-#lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 12px 4px #f0c04f99;animation-delay:.45s}
-#lights i:nth-child(4n+3){background:#3ddc97;box-shadow:0 0 12px 4px #3ddc9799;animation-delay:.9s}
-#lights i:nth-child(4n+4){background:var(--cream);box-shadow:0 0 12px 4px #fff4dc88;animation-delay:1.35s}
-@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.88)}}
-#app{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:62px var(--pad) 60px}
-h1,h2,h3{font-family:'Mountains of Christmas',cursive;color:var(--gold);margin:0 0 6px;text-shadow:0 2px 0 #00000055,0 0 18px #f0c04f44;line-height:1.1}
-h1{font-size:44px;text-align:center}
-h2{font-size:30px}
-h3{font-size:23px}
-.sub{text-align:center;opacity:.9;margin:0 0 20px}
-.card{background:linear-gradient(160deg,#fff7e6,var(--cream));color:var(--ink);border-radius:22px;padding:18px;margin:16px 0;
-  box-shadow:0 10px 30px #0006,inset 0 0 0 3px #f0c04f66;position:relative}
-.card h2,.card h3{color:var(--red);text-shadow:none}
-.card.green{background:linear-gradient(160deg,#17754c,var(--green-d));color:var(--cream);box-shadow:0 10px 30px #0006,inset 0 0 0 3px #f0c04f88}
-.card.green h2,.card.green h3{color:var(--gold);text-shadow:0 2px 0 #0005}
-label{display:block;font-weight:800;margin:12px 0 5px;font-size:15px}
+/* candy-stripe ribbon along the top, like the gift wrap */
+#lights{position:fixed;top:0;left:0;right:0;height:16px;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(135deg,var(--blue) 0 10px,#fff 10px 20px);border-bottom:4px solid var(--red)}
+#lights i{display:none}
+#app{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:44px var(--pad) 60px}
+h1,h2,h3{font-family:'Inter',system-ui,sans-serif;font-weight:800;color:var(--red);margin:0 0 6px;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:34px;text-align:center}
+h2{font-size:23px}
+h3{font-size:19px}
+.sub{text-align:center;opacity:.8;margin:0 0 20px}
+.card{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;margin:16px 0;
+  box-shadow:0 6px 0 #00000012,0 12px 24px #6b4e2a26;position:relative;border:2px solid #fff}
+.card::before{content:"";position:absolute;left:18px;right:18px;top:-2px;height:5px;border-radius:0 0 6px 6px;
+  background:repeating-linear-gradient(90deg,var(--red) 0 12px,#fff 12px 24px)}
+.card h2,.card h3{color:var(--red)}
+.card.green{background:linear-gradient(160deg,#37A061,var(--green-d));color:#fff;border-color:#ffffff55}
+.card.green::before{background:repeating-linear-gradient(90deg,#fff 0 12px,var(--pink) 12px 24px)}
+.card.green h2,.card.green h3{color:#fff}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
 input[type=text],input[type=number],input[type=date],textarea,select{
-  width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid #d9c08a;background:#fffdf6;color:var(--ink);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 4px #0e5a3a33}
+  width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 4px #2F8A5233}
 textarea{min-height:110px;resize:vertical}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{display:block;width:100%;font:inherit;font-weight:800;font-size:19px;padding:15px 18px;border:0;border-radius:18px;cursor:pointer;
-  color:#3a1a00;background:linear-gradient(180deg,#ffd978,var(--gold-d));box-shadow:0 5px 0 #8a6416,0 10px 18px #0005;margin:14px 0 8px;transition:transform .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8a6416,0 4px 10px #0005}
-.btn.green{color:var(--cream);background:linear-gradient(180deg,#1f9a63,var(--green));box-shadow:0 5px 0 #063a24,0 10px 18px #0005}
-.btn.red{color:var(--cream);background:linear-gradient(180deg,#c42a3b,var(--red));box-shadow:0 5px 0 #4a0710,0 10px 18px #0005}
-.btn.small{display:inline-block;width:auto;font-size:15px;padding:9px 14px;margin:4px 6px 4px 0;border-radius:14px;box-shadow:0 3px 0 #8a6416}
-.btn.small.green{box-shadow:0 3px 0 #063a24}.btn.small.red{box-shadow:0 3px 0 #4a0710}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;padding:15px 18px;border:0;border-radius:14px;cursor:pointer;
+  color:#fff;background:var(--red);box-shadow:0 5px 0 var(--red-d),0 10px 16px #6b4e2a30;margin:14px 0 8px;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red-d)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green-d),0 10px 16px #6b4e2a30}
+.btn.red{background:var(--red)}
+.card.green .btn:not(.green):not(.ghost){background:#fff;color:var(--red);box-shadow:0 5px 0 #00000030}
+.card.green .btn.green{background:var(--green-d);box-shadow:0 5px 0 #0f3a20}
+.btn.small{display:inline-block;width:auto;font-size:15px;padding:9px 14px;margin:4px 6px 4px 0;border-radius:12px;box-shadow:0 3px 0 var(--red-d)}
+.btn.small.green{box-shadow:0 3px 0 var(--green-d)}
 .btn.ghost{background:transparent;color:inherit;box-shadow:none;border:2px dashed currentColor;font-size:16px}
 .btn[disabled]{opacity:.55;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{background:var(--green);color:var(--cream);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
 .chip.red{background:var(--red)}
-.chip button{all:unset;cursor:pointer;font-weight:800;opacity:.8}
-.hint{font-size:14px;opacity:.8;margin:6px 0 0}
-.error{background:#ffe3e0;border:2px solid var(--red);color:#5c0a15;border-radius:16px;padding:14px;margin:14px 0;font-weight:600}
+.chip button{all:unset;cursor:pointer;font-weight:800;opacity:.85}
+.hint{font-size:14px;opacity:.75;margin:6px 0 0}
+.error{background:#FFE7E0;border:2px solid var(--red);color:#7A1F0D;border-radius:14px;padding:14px;margin:14px 0;font-weight:600}
 .error b{display:block;margin-bottom:4px;font-size:18px}
-.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px dotted #d9c08a;flex-wrap:wrap}
+.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px dotted var(--line);flex-wrap:wrap}
 .person:last-child{border:0}
-.person .nm{flex:1 1 100%;font-weight:800;font-size:19px;display:flex;justify-content:space-between;align-items:center}
-.badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#e9dcc0;color:#6b5320}
-.badge.on{background:#c9f2dc;color:#0b5a37}
-.code{font-family:ui-monospace,monospace;background:#f3e6c4;padding:2px 8px;border-radius:8px;font-size:14px;color:var(--ink)}
+.person .nm{flex:1 1 100%;font-weight:700;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#EFE3C8;color:#7A6640}
+.badge.on{background:var(--green);color:#fff}
+.code{word-break:break-all;font-family:ui-monospace,monospace;background:var(--kraft-2);padding:2px 8px;border-radius:8px;font-size:14px;color:var(--ink)}
 .copybox{width:100%;margin-top:6px;font-size:13px!important;padding:8px 10px!important}
-/* overlays */
-.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#7a1020ee,#1a0307f5);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;animation:fade .3s}
+.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#F7EEDB,#E7D8BC);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;animation:fade .3s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .shuf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:420px;margin:18px 0}
-.shuf span{background:var(--cream);color:var(--red);font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 0 var(--gold-d);animation:jig .25s infinite alternate}
+.shuf span{background:#fff;color:var(--red);font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:0 4px 0 var(--green);animation:jig .25s infinite alternate}
 .shuf span:nth-child(odd){animation-delay:.12s}
 @keyframes jig{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(5px) rotate(4deg)}}
-/* gift box */
 .gift{position:relative;width:180px;height:190px;margin:10px auto 6px;cursor:pointer;transition:transform .2s}
 .gift:hover{transform:scale(1.03)}
-.gift .base{position:absolute;bottom:0;left:10px;right:10px;height:120px;background:linear-gradient(90deg,#a3121f,#d52b3c 50%,#a3121f);border-radius:8px;box-shadow:0 12px 24px #0007}
-.gift .base::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#d9a52f,#ffe08a,#d9a52f)}
-.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:46px;background:linear-gradient(90deg,#8e0f1b,#cc2335 50%,#8e0f1b);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s;transform-origin:left bottom;z-index:2}
-.gift .lid::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#d9a52f,#ffe08a,#d9a52f)}
-.gift .bow{position:absolute;left:50%;top:-30px;margin-left:-30px;font-size:54px;line-height:1;z-index:3;filter:drop-shadow(0 3px 0 #0005)}
-.gift .glow{position:absolute;left:20px;right:20px;bottom:100px;height:20px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 60px 40px #ffd97877;opacity:0;transition:opacity .5s}
+.gift .base{position:absolute;bottom:0;left:10px;right:10px;height:120px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,#F4604A 18px 36px);border-radius:8px;box-shadow:0 12px 20px #6b4e2a55}
+.gift .base::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#9CC0E2,#C9DEF1,#9CC0E2)}
+.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:46px;background:repeating-linear-gradient(90deg,#C93C21 0 18px,var(--red) 18px 36px);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s;transform-origin:left bottom;z-index:2}
+.gift .lid::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#9CC0E2,#C9DEF1,#9CC0E2)}
+.gift .bow{position:absolute;left:50%;top:-30px;margin-left:-30px;font-size:54px;line-height:1;z-index:3;filter:drop-shadow(0 3px 0 #0003)}
+.gift .glow{position:absolute;left:20px;right:20px;bottom:100px;height:20px;border-radius:50%;background:#fff6d6;box-shadow:0 0 60px 40px #F2C94C88;opacity:0;transition:opacity .5s}
 .gift.shake{animation:shake .5s}
 @keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
 .gift.open .lid{transform:translate(30px,-90px) rotate(32deg);opacity:0}
 .gift.open .bow{transform:translate(40px,-110px) rotate(25deg);opacity:0;transition:all .7s}
 .gift.open .glow{opacity:1}
-.tap{animation:pulse 1.3s infinite;font-weight:800}
+.tap{animation:pulse 1.3s infinite;font-weight:700}
 @keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
-.reveal-name{font-family:'Mountains of Christmas',cursive;font-size:46px;color:var(--gold);text-shadow:0 3px 0 #0006,0 0 24px #f0c04f;animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+.reveal-name{font-weight:800;letter-spacing:-.02em;font-size:42px;color:#fff;text-shadow:0 3px 0 #00000030;animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .match-card{text-align:center}
-.match-card .for{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;opacity:.85}
+.match-card .for{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#FFE59A}
 .wish{list-style:none;padding:0;margin:10px 0 0;text-align:left}
-.wish li{background:#ffffff18;border-radius:12px;padding:10px 14px;margin:6px 0;font-weight:700}
+.wish li{background:#ffffff26;border-radius:12px;padding:10px 14px;margin:6px 0;font-weight:600}
 .wish li::before{content:"🎁 "}
-.card:not(.green) .wish li{background:#f4e8c8}
+.card:not(.green) .wish li{background:var(--kraft-2)}
 .meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.meta span{background:#00000033;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
-/* notes */
+.meta span{background:#00000026;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .notes{display:flex;flex-direction:column;gap:12px;margin:12px 0}
-.note{background:#fffbe9;color:var(--ink);padding:14px 16px 16px;border-radius:4px 4px 14px 4px;max-width:88%;box-shadow:0 6px 14px #0005;position:relative;
-  animation:slip .8s cubic-bezier(.2,.9,.3,1.1) both;font-weight:600;
-  background-image:repeating-linear-gradient(transparent,transparent 25px,#e7d7a8 26px)}
+.note{background:#fff;color:var(--ink);padding:14px 16px 16px;border-radius:4px 4px 14px 4px;max-width:88%;box-shadow:0 6px 14px #6b4e2a40;position:relative;
+  animation:slip .8s cubic-bezier(.2,.9,.3,1.1) both;font-weight:500;
+  background-image:repeating-linear-gradient(transparent,transparent 25px,#EADFC6 26px)}
 .note small{display:block;font-size:12px;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .note.l{align-self:flex-start;transform:rotate(-1.6deg)}
-.note.r{align-self:flex-end;transform:rotate(1.4deg);background-color:#e9ffe9;color:#073823}
-.note::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:14px;margin-left:-23px;background:#f0c04fbb;transform:rotate(-3deg);border-radius:2px}
+.note.r{align-self:flex-end;transform:rotate(1.4deg);background-color:#E4EEF8}
+.note::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:14px;margin-left:-23px;background:#F2A7C3cc;transform:rotate(-3deg);border-radius:2px}
 @keyframes slip{from{transform:translateY(60px) scale(.9);opacity:0}}
-.door{border-bottom:5px solid #00000055;margin-top:6px}
-.idea{background:#ffffff1c;border-radius:14px;padding:12px 14px;margin:8px 0}
-.idea b{color:var(--gold)}
+.idea{background:#ffffff26;border-radius:14px;padding:12px 14px;margin:8px 0}
+.idea b{color:#fff}
 .spinner{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .drum{font-size:90px;animation:drum .12s infinite alternate}
 @keyframes drum{from{transform:rotate(-10deg) scale(1)}to{transform:rotate(10deg) scale(1.08)}}
 .pair{display:flex;flex-direction:column;gap:6px;align-items:center}
-.pair .a,.pair .b{font-family:'Mountains of Christmas',cursive;font-size:44px;color:var(--gold);animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
-.pair .arrow{font-size:30px;animation:pop .9s both}
+.pair .a,.pair .b{font-weight:800;letter-spacing:-.02em;font-size:40px;color:var(--red);animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+.pair .b{color:var(--green)}
+.pair .arrow{font-size:26px;animation:pop .9s both}
 .confetti{position:fixed;top:40%;left:50%;width:10px;height:14px;z-index:60;pointer-events:none;animation:fly 1.6s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-.foot{text-align:center;font-size:13px;opacity:.7;margin-top:26px}
-a{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){#lights i,.tap,.shuf span,.drum{animation:none}}
+.foot{text-align:center;font-size:13px;opacity:.65;margin-top:26px}
+a{color:var(--red)}
+@media (prefers-reduced-motion:reduce){.tap,.shuf span,.drum{animation:none}}
 </style>
 </head>
 <body>
@@ -179,21 +183,22 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and '
   let w, hh, flakes = [];
   const size = () => { w = c.width = innerWidth; hh = c.height = innerHeight; };
   size(); addEventListener('resize', size);
-  for (let i=0;i<90;i++) flakes.push({x:Math.random()*w,y:Math.random()*hh,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
+  for (let i=0;i<90;i++) flakes.push({x:Math.random()*w,y:Math.random()*hh,r:2+Math.random()*4,s:.4+Math.random()*1.0,d:Math.random()*6,star:i%9===0});
   let t = 0;
   (function tick(){
-    t += .01; x.clearRect(0,0,w,hh); x.fillStyle = 'rgba(255,255,255,.85)';
+    t += .01; x.clearRect(0,0,w,hh); x.font = '16px sans-serif';
     for (const f of flakes){
       f.y += f.s; f.x += Math.sin(t + f.d) * .6;
       if (f.y > hh + 5){ f.y = -5; f.x = Math.random()*w; }
-      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.3); x.fill();
+      if (f.star) { x.fillStyle = '#D9A93B'; x.fillText('✦', f.x, f.y); }
+      else { x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.3); x.fill(); }
     }
     requestAnimationFrame(tick);
   })();
 })();
 
 function confetti(n=44){
-  const cols = ['#f0c04f','#ff4d5e','#3ddc97','#fff4dc'];
+  const cols = ['#E2492B','#2F8A52','#8DB4DA','#F2A7C3','#D9A93B'];
   for (let i=0;i<n;i++){
     const e = h('div',{class:'confetti'});
     e.style.background = cols[i%4];
@@ -284,13 +289,34 @@ function landing(msg){
    HOST: SETUP
 ===================================================== */
 const setup = { name:'', budget:'', date:'', raw:'', blocks:[] };
-const parseNames = raw => {
+const EMAIL_RE = /[^\s,;<>()]+@[^\s,;<>()]+\.[^\s,;<>()]+/;
+const parsePeople = raw => {
+  const items = EMAIL_RE.test(raw) ? raw.split(/\n+/) : raw.split(/[\n,;]+/);
   const seen = new Set(), out = [];
-  raw.split(/[\n,;]+/).map(s => s.trim().replace(/\s+/g,' ')).filter(Boolean).forEach(n => {
-    const k = n.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(n); }
+  items.forEach(line => {
+    let t = line.trim(), email = '';
+    const m = t.match(EMAIL_RE);
+    if (m) { email = m[0].toLowerCase(); t = t.replace(m[0], ''); }
+    const name = t.replace(/^[\s,;:\-–|<>()]+|[\s,;:\-–|<>()]+$/g,'').replace(/\s+/g,' ');
+    if (!name) return;
+    const k = name.toLowerCase(); if (seen.has(k)) return; seen.add(k);
+    out.push({name, email});
   });
   return out;
 };
+const parseNames = raw => parsePeople(raw).map(p => p.name);
+/* ---------- email the private links (Supabase edge function "ss-mail") ---------- */
+async function sendEmails(creds, emails){
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/ss-mail`, {
+    method:'POST',
+    headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify({event:creds.event, key:creds.key, emails})
+  });
+  const body = await r.json().catch(()=>({}));
+  if (!r.ok) { const e = new Error(body.error || ('HTTP '+r.status)); e.code = body.error; throw e; }
+  return body.results || [];
+}
+
 async function hostView(){
   const creds = loadHost();
   if (!creds) return hostSetup();
@@ -306,7 +332,7 @@ function hostSetup(err){
   const nameIn = h('input',{type:'text',placeholder:'Office Secret Santa 🎄',value:setup.name});
   const budgetIn = h('input',{type:'number',inputmode:'numeric',min:'1',placeholder:'500',value:setup.budget});
   const dateIn = h('input',{type:'date',value:setup.date});
-  const namesIn = h('textarea',{placeholder:'Asha\nRohan\nMeera\nKabir\n(one per line, or separated by commas)'});
+  const namesIn = h('textarea',{placeholder:'Asha, asha@company.com\nRohan, rohan@company.com\nMeera, meera@company.com\n(one person per line; the email is optional)'});
   namesIn.value = setup.raw;
   const count = h('p',{class:'hint'});
   const selA = h('select'), selB = h('select');
@@ -345,7 +371,8 @@ function hostSetup(err){
     if (!dateIn.value) return showErr(h('div',{class:'error'},h('b',{},'Pick a gift date'),'When will everyone swap gifts?'));
     if (ns.length < 3) return showErr(h('div',{class:'error'},h('b',{},'Add more people'),'A Secret Santa needs at least 3 people.'));
     showErr(null);
-    runDraw(nameIn.value.trim() || 'Secret Santa', budget, dateIn.value, ns, setup.blocks, showErr);
+    const emails = {}; parsePeople(namesIn.value).forEach(p => { if (p.email) emails[p.name] = p.email; });
+    runDraw(nameIn.value.trim() || 'Secret Santa', budget, dateIn.value, ns, setup.blocks, showErr, emails);
   };
 
   mount(
@@ -361,7 +388,7 @@ function hostSetup(err){
     ),
     h('div',{class:'card'},
       h('h2',{},'2 · Who’s playing?'),
-      h('p',{class:'hint'},'Paste all the names, one per line.'),
+      h('p',{class:'hint'},'Paste one person per line as “Name, email”. Add emails and we’ll send each person their private link automatically. Emails are used once to send the link and are not saved on our server.'),
       namesIn, count
     ),
     h('div',{class:'card'},
@@ -404,7 +431,7 @@ function explain(res){
   if (R.length === 0) return `${list(S)} can’t give to anyone with the current rules — every possible person is blocked.`;
   return `${list(S)} ${S.length===1?'can':'can all'} only give to ${list(R)} — that’s ${S.length} ${S.length===1?'person':'people'} for ${R.length} ${R.length===1?'spot':'spots'}. Someone would be left without a gift.`;
 }
-async function runDraw(name, budget, date, ns, blocks, showErr){
+async function runDraw(name, budget, date, ns, blocks, showErr, emails){
   const res = computeDraw(ns, blocks);
   if (!res.ok) {
     return showErr(h('div',{class:'error'}, h('b',{},'Hmm, this draw can’t work 🎄'), explain(res), h('br'), h('br'), 'Please remove one of the blocked pairs involving these people, or add another person, then try again.'));
@@ -422,7 +449,7 @@ async function runDraw(name, budget, date, ns, blocks, showErr){
       rpc('ss_create_event', {p_name:name, p_budget:budget, p_date:date, p_names:ns, p_assign:res.assign.map(j=>j+1), p_blocks:pb}),
       sleep(2600)
     ]);
-    saveHost({event:out.event_id, key:out.host_key});
+    saveHost({event:out.event_id, key:out.host_key, emails:emails||{}, mailed:false});
   } catch(e){ failed = e; }
   clearInterval(tick);
   if (failed) { ov.remove(); return showErr(h('div',{class:'error'},h('b',{},'Couldn’t save the draw'),'Please check your connection and try again.')); }
@@ -466,6 +493,38 @@ function hostDrawn(creds, ov0){
   render(ov0);
   poll(async () => { try { const o = await rpc('ss_host_overview', {p_event:creds.event, p_key:creds.key}); if (o) render(o); } catch(e){} }, 8000);
 
+
+  /* --- email card --- */
+  const mailOut = h('div');
+  const mailIn = h('textarea',{placeholder:'Aishwarya, aishwarya@company.com\nTanya, tanya@company.com',style:'min-height:90px'});
+  mailIn.value = Object.entries(creds.emails||{}).map(([n,e]) => n+', '+e).join('\n');
+  const mailBtn = h('button',{class:'btn green',onclick:()=>doMail()},'✉️ Email everyone their link');
+  async function doMail(){
+    const parsed = parsePeople(mailIn.value).filter(p => p.email);
+    const by = new Map(people.map(p => [p.name.toLowerCase(), p.name]));
+    const emails = {}, unmatched = [];
+    parsed.forEach(p => { const n = by.get(p.name.toLowerCase()); if (n) emails[n] = p.email; else unmatched.push(p.name); });
+    if (!Object.keys(emails).length) return mailOut.replaceChildren(h('div',{class:'error'},'Add at least one line like “Tanya, tanya@company.com”, using the same names as above.'));
+    mailBtn.disabled = true; mailOut.replaceChildren(h('p',{class:'hint'},h('span',{class:'spinner'},'📬'),' Sending…'));
+    creds.emails = emails; creds.mailed = true; saveHost(creds);
+    try {
+      const res = await sendEmails(creds, emails);
+      mailOut.replaceChildren(
+        ...res.map(r => h('div',{class:'chip'+(r.ok?'':' red'),style:'margin:3px 6px 3px 0'}, (r.ok?'✓ ':'✗ ')+r.name+(r.ok?'':' – not sent'))),
+        unmatched.length && h('p',{class:'hint'},'No match for: '+unmatched.join(', ')+'. Use the exact names from the list above.'),
+        res.some(r=>!r.ok) && h('p',{class:'hint'},'For anyone not sent, use “Copy link” above and send it yourself.'));
+    } catch(e){
+      const msg = e.code === 'not_configured' ? 'Email isn’t switched on yet. Ask the app’s admin to finish the email setup. Meanwhile use “Copy link” above.'
+                : e.code === 'not_host' ? 'This browser isn’t the host for this event.' : 'Couldn’t send the emails. Please try again, or use “Copy link”.';
+      mailOut.replaceChildren(h('div',{class:'error'},msg));
+    }
+    mailBtn.disabled = false;
+  }
+  const mailCard = h('div',{class:'card'},
+    h('h2',{},'✉️ Email the links'),
+    h('p',{class:'hint'},'One person per line: Name, email. Each person gets only their own private link. Emails aren’t saved on our server.'),
+    mailIn, mailBtn, mailOut);
+  if (Object.keys(creds.emails||{}).length && !creds.mailed) doMail();
   const allHolder = h('div');
   const allBtn = h('button',{class:'btn green',onclick:()=>copyText(people.map(p=>`${p.name}: ${baseUrl()}#gift-${p.token}`).join('\n'), allHolder)},'📋 Copy everyone’s invite');
   const resetBtn = h('button',{class:'btn ghost small',onclick:() => {
@@ -484,6 +543,7 @@ function hostDrawn(creds, ov0){
       h('p',{class:'hint'},'Send each person their own link. Please don’t open anyone else’s — it would spoil the surprise!'),
       listBox, status
     ),
+    mailCard,
     allBtn, allHolder,
     h('div',{class:'card green'},
       h('h2',{},'🥁 Reveal day'),
