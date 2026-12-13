@@ -3,142 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Secret Santa</title>
+<title>Secret Santa at Trail</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --kraft:#E7D8BC; --kraft-2:#F3E9D3; --paper:#FFFBF2;
-  --red:#E2492B; --red-d:#AE301A; --green:#2F8A52; --green-d:#1D6137;
-  --blue:#8DB4DA; --pink:#F2A7C3; --gold:#D9A93B;
-  --ink:#241B16; --line:#D9C8A3;
-  --pad: max(16px, env(safe-area-inset-left));
+  --rasp:#B43A52; --rasp-d:#8E2A3E; --rasp-dd:#651C2D; --cream:#FBEEDD; --cream-2:#F3E1CA; --paper:#FFF7EC;
+  --green:#35633A; --green-d:#234A29; --berry:#C93A4E; --ink:#3A1B22; --line:#E6CFB8;
+  --pad:18px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{
-  font-family:'Inter',system-ui,sans-serif; color:var(--ink); font-size:17px; line-height:1.45;
-  background:
-    radial-gradient(circle at 12% 18%, #F7EEDB 0 46px, transparent 47px),
-    radial-gradient(circle at 88% 34%, #F7EEDB 0 34px, transparent 35px),
-    radial-gradient(circle at 20% 72%, #F7EEDB 0 28px, transparent 29px),
-    radial-gradient(circle at 82% 88%, #F7EEDB 0 52px, transparent 53px),
-    var(--kraft) fixed;
-  background-attachment:fixed;
-  min-height:100vh; overflow-x:hidden;
-}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-/* candy-stripe ribbon along the top, like the gift wrap */
-#lights{position:fixed;top:0;left:0;right:0;height:16px;z-index:5;pointer-events:none;
-  background:repeating-linear-gradient(135deg,var(--blue) 0 10px,#fff 10px 20px);border-bottom:4px solid var(--red)}
-#lights i{display:none}
-#app{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:44px var(--pad) 60px}
-h1,h2,h3{font-family:'Inter',system-ui,sans-serif;font-weight:800;color:var(--red);margin:0 0 6px;line-height:1.15;letter-spacing:-.02em}
-h1{font-size:34px;text-align:center}
-h2{font-size:23px}
-h3{font-size:19px}
-.sub{text-align:center;opacity:.8;margin:0 0 20px}
-.card{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;margin:16px 0;
-  box-shadow:0 6px 0 #00000012,0 12px 24px #6b4e2a26;position:relative;border:2px solid #fff}
-.card::before{content:"";position:absolute;left:18px;right:18px;top:-2px;height:5px;border-radius:0 0 6px 6px;
-  background:repeating-linear-gradient(90deg,var(--red) 0 12px,#fff 12px 24px)}
-.card h2,.card h3{color:var(--red)}
-.card.green{background:linear-gradient(160deg,#37A061,var(--green-d));color:#fff;border-color:#ffffff55}
-.card.green::before{background:repeating-linear-gradient(90deg,#fff 0 12px,var(--pink) 12px 24px)}
-.card.green h2,.card.green h3{color:#fff}
-label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--cream);font-size:17px;line-height:1.45;background:#F4E4CF;min-height:100vh;overflow-x:hidden}
+#stage{position:relative;max-width:480px;margin:0 auto;min-height:100vh;
+  background:linear-gradient(180deg,#B93F57,#AA3550 60%,#A33049);box-shadow:0 0 50px #7a223633}
+@media (max-width:520px){#stage{margin:0 12px}}
+#decor{position:absolute;inset:0;pointer-events:none;z-index:1}
+#decor .d{position:absolute;overflow:visible}
+.d-tl{left:-84px;top:-8px}.d-tr{right:-84px;top:-16px}
+.d-mr{right:-128px;top:44%}.d-ml{left:-104px;top:66%}
+.d-bl{left:-84px;bottom:-30px}.d-br{right:-84px;bottom:-26px}
+#app{position:relative;z-index:2;padding:84px var(--pad) 150px}
+/* brand header */
+.brand{text-align:center;margin:0 0 18px}
+.logo-plate{display:inline-block;background:var(--cream);border-radius:14px;padding:11px 18px 9px;box-shadow:0 4px 0 #00000026,0 10px 20px #5b172633}
+.logo-plate svg{display:block;width:104px;height:auto}
+.brand-title{font-family:'Mrs Saint Delafield','Allura',cursive;font-size:72px;line-height:.9;color:var(--cream);margin:12px 0 2px;letter-spacing:.01em;text-shadow:0 2px 0 #00000018}
+.brand-at{font-size:13px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;justify-content:center;gap:12px;opacity:.95}
+.brand-at::before,.brand-at::after{content:"";width:34px;height:1px;background:var(--cream);opacity:.7}
+h1,h2,h3{margin:0 0 6px;line-height:1.15}
+h1{font-family:'Mrs Saint Delafield','Allura',cursive;font-weight:400;font-size:52px;text-align:center;color:var(--cream);line-height:.95;margin:8px 0 4px}
+h1:empty{display:none}
+h2{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rasp)}
+h3{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rasp)}
+.sub{text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;opacity:.92;margin:0 0 20px}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px 18px;margin:16px 0;position:relative;
+  box-shadow:0 6px 0 #00000018,0 14px 26px #4d112333}
+.card::after{content:"";position:absolute;inset:6px;border:1px solid #E7C9B8;border-radius:11px;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card.green{background:linear-gradient(165deg,#3F7344,var(--green-d));color:var(--cream)}
+.card.green::after{border-color:#ffffff40}
+.card.green h2,.card.green h3{color:#FFE9C8}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 input[type=text],input[type=number],input[type=date],textarea,select{
-  width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 4px #2F8A5233}
+  width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--rasp);box-shadow:0 0 0 4px #B43A5230}
+input[type=date]{font-size:16px;padding-left:10px;padding-right:8px}
 textarea{min-height:110px;resize:vertical}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;padding:15px 18px;border:0;border-radius:14px;cursor:pointer;
-  color:#fff;background:var(--red);box-shadow:0 5px 0 var(--red-d),0 10px 16px #6b4e2a30;margin:14px 0 8px;transition:transform .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red-d)}
-.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green-d),0 10px 16px #6b4e2a30}
-.btn.red{background:var(--red)}
-.card.green .btn:not(.green):not(.ghost){background:#fff;color:var(--red);box-shadow:0 5px 0 #00000030}
-.card.green .btn.green{background:var(--green-d);box-shadow:0 5px 0 #0f3a20}
-.btn.small{display:inline-block;width:auto;font-size:15px;padding:9px 14px;margin:4px 6px 4px 0;border-radius:12px;box-shadow:0 3px 0 var(--red-d)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;letter-spacing:.03em;padding:15px 18px;border:0;border-radius:12px;cursor:pointer;
+  color:#fff;background:var(--rasp);box-shadow:0 5px 0 var(--rasp-dd),0 10px 16px #4d112340;margin:14px 0 8px;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rasp-dd)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green-d),0 10px 16px #4d112340}
+.btn.red{background:var(--rasp)}
+#app>.btn:not(.green):not(.ghost), .overlay .btn:not(.green):not(.ghost){background:var(--cream);color:var(--rasp-d);box-shadow:0 5px 0 #00000030,0 10px 16px #4d112340}
+.overlay .btn:not(.green):not(.ghost){background:var(--rasp);color:#fff;box-shadow:0 5px 0 var(--rasp-dd)}
+.card.green .btn:not(.green):not(.ghost){background:var(--cream);color:var(--green-d);box-shadow:0 5px 0 #00000035}
+.card.green .btn.green{background:#1B3D20;box-shadow:0 5px 0 #0E2411}
+.btn.small{display:inline-block;width:auto;font-size:14px;padding:9px 14px;margin:4px 6px 4px 0;border-radius:10px;box-shadow:0 3px 0 var(--rasp-dd)}
 .btn.small.green{box-shadow:0 3px 0 var(--green-d)}
-.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:2px dashed currentColor;font-size:16px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:1.5px dashed currentColor;font-size:15px}
 .btn[disabled]{opacity:.55;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{background:var(--green);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
-.chip.red{background:var(--red)}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip.red{background:var(--rasp)}
 .chip button{all:unset;cursor:pointer;font-weight:800;opacity:.85}
-.hint{font-size:14px;opacity:.75;margin:6px 0 0}
-.error{background:#FFE7E0;border:2px solid var(--red);color:#7A1F0D;border-radius:14px;padding:14px;margin:14px 0;font-weight:600}
-.error b{display:block;margin-bottom:4px;font-size:18px}
-.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px dotted var(--line);flex-wrap:wrap}
+.hint{font-size:14px;opacity:.78;margin:6px 0 0}
+.error{background:var(--paper);border:2px solid #fff;color:#7B1E31;border-radius:12px;padding:14px;margin:14px 0;font-weight:600;box-shadow:0 6px 16px #4d112333}
+.error b{display:block;margin-bottom:4px;font-size:17px}
+.person{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
 .person:last-child{border:0}
 .person .nm{flex:1 1 100%;font-weight:700;font-size:19px;display:flex;justify-content:space-between;align-items:center}
-.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#EFE3C8;color:#7A6640}
+.badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:var(--cream-2);color:#8A6B52}
 .badge.on{background:var(--green);color:#fff}
-.code{word-break:break-all;font-family:ui-monospace,monospace;background:var(--kraft-2);padding:2px 8px;border-radius:8px;font-size:14px;color:var(--ink)}
+.code{word-break:break-all;font-family:ui-monospace,monospace;background:var(--cream-2);padding:2px 8px;border-radius:8px;font-size:14px;color:var(--ink)}
 .copybox{width:100%;margin-top:6px;font-size:13px!important;padding:8px 10px!important}
-.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#F7EEDB,#E7D8BC);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;animation:fade .3s}
+.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#FBEEDD,#F1DCC3);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;animation:fade .3s}
+.overlay h2{font-family:'Mrs Saint Delafield','Allura',cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:52px;line-height:1;color:var(--rasp)}
+.overlay h3{font-family:'Mrs Saint Delafield','Allura',cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:40px;color:var(--rasp)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .shuf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:420px;margin:18px 0}
-.shuf span{background:#fff;color:var(--red);font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:0 4px 0 var(--green);animation:jig .25s infinite alternate}
+.shuf span{background:#fff;color:var(--rasp);font-weight:700;padding:10px 14px;border-radius:10px;box-shadow:0 4px 0 var(--green);animation:jig .25s infinite alternate}
 .shuf span:nth-child(odd){animation-delay:.12s}
 @keyframes jig{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(5px) rotate(4deg)}}
 .gift{position:relative;width:180px;height:190px;margin:10px auto 6px;cursor:pointer;transition:transform .2s}
 .gift:hover{transform:scale(1.03)}
-.gift .base{position:absolute;bottom:0;left:10px;right:10px;height:120px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,#F4604A 18px 36px);border-radius:8px;box-shadow:0 12px 20px #6b4e2a55}
-.gift .base::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#9CC0E2,#C9DEF1,#9CC0E2)}
-.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:46px;background:repeating-linear-gradient(90deg,#C93C21 0 18px,var(--red) 18px 36px);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s;transform-origin:left bottom;z-index:2}
-.gift .lid::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#9CC0E2,#C9DEF1,#9CC0E2)}
+.gift .base{position:absolute;bottom:0;left:10px;right:10px;height:120px;background:linear-gradient(90deg,#2C5A32,#3F7A45 50%,#2C5A32);border-radius:8px;box-shadow:0 12px 20px #3b0f1b55}
+.gift .base::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#EBD3B8,#FFF4E4,#EBD3B8)}
+.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:46px;background:linear-gradient(90deg,#26512C,#3A7340 50%,#26512C);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s;transform-origin:left bottom;z-index:2}
+.gift .lid::after{content:"";position:absolute;left:50%;margin-left:-14px;top:0;bottom:0;width:28px;background:linear-gradient(90deg,#EBD3B8,#FFF4E4,#EBD3B8)}
 .gift .bow{position:absolute;left:50%;top:-30px;margin-left:-30px;font-size:54px;line-height:1;z-index:3;filter:drop-shadow(0 3px 0 #0003)}
-.gift .glow{position:absolute;left:20px;right:20px;bottom:100px;height:20px;border-radius:50%;background:#fff6d6;box-shadow:0 0 60px 40px #F2C94C88;opacity:0;transition:opacity .5s}
+.gift .glow{position:absolute;left:20px;right:20px;bottom:100px;height:20px;border-radius:50%;background:#fff6d6;box-shadow:0 0 60px 40px #FFE2A988;opacity:0;transition:opacity .5s}
 .gift.shake{animation:shake .5s}
 @keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
 .gift.open .lid{transform:translate(30px,-90px) rotate(32deg);opacity:0}
 .gift.open .bow{transform:translate(40px,-110px) rotate(25deg);opacity:0;transition:all .7s}
 .gift.open .glow{opacity:1}
-.tap{animation:pulse 1.3s infinite;font-weight:700}
+.tap{animation:pulse 1.3s infinite;font-weight:600}
 @keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
-.reveal-name{font-weight:800;letter-spacing:-.02em;font-size:42px;color:#fff;text-shadow:0 3px 0 #00000030;animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+.reveal-name{font-family:'Mrs Saint Delafield','Allura',cursive;font-size:64px;line-height:1.25;padding-top:14px;margin-bottom:4px;color:#FFF3DF;text-shadow:0 2px 0 #00000030;animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .match-card{text-align:center}
-.match-card .for{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#FFE59A}
+.match-card .for{font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#FFE2B5}
 .wish{list-style:none;padding:0;margin:10px 0 0;text-align:left}
-.wish li{background:#ffffff26;border-radius:12px;padding:10px 14px;margin:6px 0;font-weight:600}
+.wish li{background:#ffffff22;border-radius:10px;padding:10px 14px;margin:6px 0;font-weight:500}
 .wish li::before{content:"🎁 "}
-.card:not(.green) .wish li{background:var(--kraft-2)}
+.card:not(.green) .wish li{background:var(--cream-2)}
 .meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.meta span{background:#00000026;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.meta span{background:#00000026;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .notes{display:flex;flex-direction:column;gap:12px;margin:12px 0}
-.note{background:#fff;color:var(--ink);padding:14px 16px 16px;border-radius:4px 4px 14px 4px;max-width:88%;box-shadow:0 6px 14px #6b4e2a40;position:relative;
+.note{background:#fff;color:var(--ink);padding:14px 16px 16px;border-radius:3px 3px 12px 3px;max-width:88%;box-shadow:0 6px 14px #4d112340;position:relative;
   animation:slip .8s cubic-bezier(.2,.9,.3,1.1) both;font-weight:500;
-  background-image:repeating-linear-gradient(transparent,transparent 25px,#EADFC6 26px)}
-.note small{display:block;font-size:12px;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  background-image:repeating-linear-gradient(transparent,transparent 25px,#F0DFCB 26px)}
+.note small{display:block;font-size:11px;font-weight:700;color:var(--rasp);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .note.l{align-self:flex-start;transform:rotate(-1.6deg)}
-.note.r{align-self:flex-end;transform:rotate(1.4deg);background-color:#E4EEF8}
-.note::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:14px;margin-left:-23px;background:#F2A7C3cc;transform:rotate(-3deg);border-radius:2px}
+.note.r{align-self:flex-end;transform:rotate(1.4deg);background-color:#E9F1E3}
+.note::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:14px;margin-left:-23px;background:#B43A52b0;transform:rotate(-3deg);border-radius:2px}
 @keyframes slip{from{transform:translateY(60px) scale(.9);opacity:0}}
-.idea{background:#ffffff26;border-radius:14px;padding:12px 14px;margin:8px 0}
+.idea{background:#ffffff22;border-radius:12px;padding:12px 14px;margin:8px 0}
 .idea b{color:#fff}
 .spinner{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .drum{font-size:90px;animation:drum .12s infinite alternate}
 @keyframes drum{from{transform:rotate(-10deg) scale(1)}to{transform:rotate(10deg) scale(1.08)}}
-.pair{display:flex;flex-direction:column;gap:6px;align-items:center}
-.pair .a,.pair .b{font-weight:800;letter-spacing:-.02em;font-size:40px;color:var(--red);animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+.pair{display:flex;flex-direction:column;gap:14px;align-items:center}
+.pair .a,.pair .b{font-family:'Mrs Saint Delafield','Allura',cursive;font-size:64px;line-height:1.3;padding:6px 8px;color:var(--rasp);animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
 .pair .b{color:var(--green)}
-.pair .arrow{font-size:26px;animation:pop .9s both}
+.pair .arrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;animation:pop .9s both}
 .confetti{position:fixed;top:40%;left:50%;width:10px;height:14px;z-index:60;pointer-events:none;animation:fly 1.6s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-.foot{text-align:center;font-size:13px;opacity:.65;margin-top:26px}
-a{color:var(--red)}
+.foot{text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:26px}
+a{color:#FFE2B5}
 @media (prefers-reduced-motion:reduce){.tap,.shuf span,.drum{animation:none}}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
-<div id="lights"></div>
-<div id="app"><h1>🎅 Secret Santa</h1><p class="sub">Warming up the workshop…</p></div>
+<div id="stage"><div id="decor"></div><div id="app"><p class="sub">Warming up…</p></div></div>
 
 <script>
 (function(){
@@ -162,7 +163,10 @@ const h = (tag, attrs, ...kids) => {
   }
   return el;
 };
-const mount = (...nodes) => { app.replaceChildren(...nodes.flat().filter(Boolean)); window.scrollTo(0,0); };
+const mount = (...nodes) => {
+  const keep = nodes.flat().filter(Boolean).filter(n => !(n.tagName === 'H1' && /^(🎅 Secret Santa|🎁)$/.test(n.textContent)));
+  app.replaceChildren(brand(), ...keep); window.scrollTo(0,0);
+};
 const money = n => '₹' + Number(n||0).toLocaleString('en-IN');
 const fmtDate = d => { if(!d) return ''; const x = new Date(d+'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}); };
 const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -173,32 +177,93 @@ const genToken = () => { const b = new Uint8Array(12); crypto.getRandomValues(b)
 const niceCode = t => t.match(/.{1,4}/g).join('-');
 const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
 
-/* ---------- snow + lights ---------- */
-(function(){
-  const L = document.getElementById('lights');
-  const n = Math.max(8, Math.floor(window.innerWidth / 38));
-  for (let i=0;i<n;i++) L.append(document.createElement('i'));
-  const c = document.getElementById('snow'), x = c.getContext('2d');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let w, hh, flakes = [];
-  const size = () => { w = c.width = innerWidth; hh = c.height = innerHeight; };
-  size(); addEventListener('resize', size);
-  for (let i=0;i<90;i++) flakes.push({x:Math.random()*w,y:Math.random()*hh,r:2+Math.random()*4,s:.4+Math.random()*1.0,d:Math.random()*6,star:i%9===0});
-  let t = 0;
-  (function tick(){
-    t += .01; x.clearRect(0,0,w,hh); x.font = '16px sans-serif';
-    for (const f of flakes){
-      f.y += f.s; f.x += Math.sin(t + f.d) * .6;
-      if (f.y > hh + 5){ f.y = -5; f.x = Math.random()*w; }
-      if (f.star) { x.fillStyle = '#D9A93B'; x.fillText('✦', f.x, f.y); }
-      else { x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.3); x.fill(); }
+/* ---------- brand header + botanical illustrations (all drawn in code) ---------- */
+const LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83.704 29.76" role="img" aria-label="Trail"><path fill="#F23030" d="M30 7.806v2.568h-8.205V27.31h-2.548V7.806zM16.122 19.182v8.128h-2.548v-8.128zm-5.318-6.02V27.31H8.256V15.73H0v-2.567zm5.318-5.356v8.383h-2.548v-5.815H0V7.806zM30 13.163v2.567h-5.233v-2.567zM30 2.45v2.568H10.99V2.45zm-21.982 0v2.568H0V2.45z"/><path fill="#0A2333" d="M47.296 21.168V9.96h1.632c1.2 0 1.872.816 2.04 2.256h.888V8.904H40.504v3.312h.912c.144-1.44.816-2.256 2.016-2.256h1.656v11.232c0 .912-.336 1.176-1.296 1.368v.84h4.776v-.84c-.96-.192-1.272-.48-1.272-1.392m10.32 2.232v-.84c-.792-.144-1.224-.408-1.224-1.32v-6.864l2.808.552h.528v-2.544c-1.2.096-2.496.744-3.432 1.368v-1.2h-.984l-2.352.888v.84c.816.144 1.224.384 1.224 1.272v5.712c0 .864-.384 1.104-1.224 1.296v.84Zm11.856-2.856v-4.56c0-2.472-1.536-3.576-3.864-3.576-1.488 0-2.76.432-3.816.96v2.376h.96c.408-1.632 1.344-2.184 2.52-2.184 1.248 0 1.992.696 1.992 1.92v1.848h-1.536c-2.976 0-4.824 1.368-4.824 3.456 0 1.68 1.296 2.784 3.144 2.784 1.536 0 2.688-.72 3.432-1.464l.744 1.368h.384l2.112-.792v-.84c-.888-.12-1.248-.408-1.248-1.296m-4.128 1.56c-1.392 0-2.16-.672-2.16-1.752 0-1.32 1.224-2.088 2.856-2.088h1.224v3.312c-.552.312-1.152.528-1.92.528M72.76 9.408c0 .816.624 1.416 1.44 1.416.792 0 1.416-.6 1.416-1.416 0-.768-.624-1.392-1.416-1.392-.816 0-1.44.624-1.44 1.392M76.72 23.4v-.84c-.84-.192-1.224-.432-1.224-1.296v-8.712h-1.008l-2.424.888v.84c.816.144 1.224.384 1.224 1.272v5.664c0 .888-.36 1.152-1.224 1.344v.84Zm6.048 0v-.84c-.816-.192-1.224-.432-1.224-1.296V6.936h-1.008l-2.4.816v.84c.816.144 1.224.384 1.224 1.272v11.4c0 .864-.384 1.104-1.224 1.296v.84Z"/></svg>';
+function brand(){
+  const el = h('div',{class:'brand'},
+    h('div',{class:'logo-plate'}),
+    h('div',{class:'brand-title'},'Secret Santa'),
+    h('div',{class:'brand-at'},'at Trail'));
+  el.querySelector('.logo-plate').innerHTML = LOGO_SVG; // static, trusted markup
+  return el;
+}
+const prng = seed => { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const f1 = n => Math.round(n * 10) / 10;
+function pine(x, y, ang, len, seed, fat = 1){
+  const r = prng(seed), G = ['#6F8F45','#5B7C3A','#86A557','#4F7035'];
+  let s = `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0 Q${len*.5} ${len*.03} ${len} 0" stroke="#7A5233" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const n = 24;
+  for (let i = 1; i <= n; i++){
+    const px = i * len / n, taper = 1 - (i / n) * .4;
+    for (const side of [-1, 1]) for (const k of [0, 1]){
+      const a = side * (k ? 22 + r() * 8 : 44 + r() * 10) * Math.PI / 180;
+      const L = (k ? 40 : 30) * taper * fat * (.85 + r() * .3);
+      const ex = px + Math.cos(a) * L, ey = Math.sin(a) * L;
+      s += `<path d="M${f1(px)} 0 Q${f1(px + Math.cos(a) * L * .55)} ${f1(Math.sin(a) * L * .55 - side * 3)} ${f1(ex)} ${f1(ey)}" stroke="${G[Math.floor(r() * 4)]}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".92"/>`;
     }
-    requestAnimationFrame(tick);
-  })();
-})();
+  }
+  return s + '</g>';
+}
+function cone(x, y, ang, sc){
+  const rows = [2,3,4,5,5,5,4,4,3,2];
+  let s = `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${sc})">`;
+  rows.forEach((n, i) => { for (let j = 0; j < n; j++){
+    const xx = (j - (n - 1) / 2) * 15, yy = i * 13;
+    s += `<g transform="translate(${f1(xx)} ${yy})"><path d="M0 -8C9 -8 12 -1 10 6C7 13 -7 13 -10 6C-12 -1 -9 -8 0 -8Z" fill="url(#gCone)" stroke="#4E2D1B" stroke-width="1"/><path d="M-6 3C-3 8 3 8 6 3" stroke="#D2A072" stroke-width="1.3" fill="none" opacity=".8"/></g>`;
+  }});
+  return s + '</g>';
+}
+function holly(x, y, ang, len, wid){
+  const N = 6, pts = [];
+  for (let k = 0; k <= N * 2; k++){ const t = k / (N * 2); pts.push([t * len, Math.sin(Math.PI * Math.pow(t, .85)) * wid * (k % 2 === 0 ? 1 : .6)]); }
+  let d = 'M0 0'; pts.forEach(([px, pw]) => d += ` L${f1(px)} ${f1(-pw)}`);
+  for (let i = pts.length - 1; i >= 0; i--) d += ` L${f1(pts[i][0])} ${f1(pts[i][1])}`;
+  let veins = ''; pts.forEach(([px, pw], i) => { if (i % 2 === 0 && i > 0 && i < pts.length - 1) veins += `<path d="M${f1(px * .86)} 0L${f1(px)} ${f1(-pw * .8)}M${f1(px * .86)} 0L${f1(px)} ${f1(pw * .8)}" stroke="#A9CE8A" stroke-width=".9" opacity=".55"/>`; });
+  return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="${d}Z" fill="url(#gHolly)" stroke="#D8D277" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 0L${len} 0" stroke="#A9CE8A" stroke-width="1.4" opacity=".8"/>${veins}</g>`;
+}
+const berry = (x, y, r) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="url(#gBerry)"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .4)}" r="${f1(r * .25)}" fill="#fff" opacity=".55"/><circle cx="${f1(x + r * .1)}" cy="${f1(y + r * .75)}" r="${f1(r * .16)}" fill="#7C1627" opacity=".85"/></g>`;
+function berries(x, y, ang, len, seed){
+  const r = prng(seed);
+  let s = `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0Q${len*.5} ${-len*.08} ${len} 0" stroke="#6B7F3F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const spots = [.25, .45, .62, .8, .95];
+  spots.forEach((t, i) => {
+    const bx = len * t, side = i % 2 ? 1 : -1, by = side * (18 + r() * 8), rad = 10 + r() * 4;
+    s += `<path d="M${f1(bx)} 0Q${f1(bx + 4)} ${f1(by * .5)} ${f1(bx + 8)} ${f1(by)}" stroke="#6B7F3F" stroke-width="1.8" fill="none"/>` + berry(f1(bx + 8), f1(by), f1(rad));
+  });
+  return s + '</g>';
+}
+const petal = (a, sc, fill) => `<g transform="rotate(${a}) scale(${sc})"><path d="M0 0C-17 -20 -17 -55 0 -76C17 -55 17 -20 0 0Z" fill="${fill}" stroke="#6E1527" stroke-width=".8"/><path d="M0 -6L0 -62" stroke="#7E1B2E" stroke-width=".9" opacity=".55"/></g>`;
+function poin(x, y, sc, rot){
+  let s = `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})">`;
+  [20, 150, 265].forEach(a => s += `<path transform="rotate(${a}) scale(.95)" d="M0 0C-20 -22 -18 -60 0 -88C18 -60 20 -22 0 0Z" fill="url(#gLeaf)" stroke="#2B5A31" stroke-width=".8"/>`);
+  for (let k = 0; k < 8; k++) s += petal(k * 45 + (k % 2 ? 6 : 0), 1, 'url(#gPetal)');
+  for (let k = 0; k < 6; k++) s += petal(k * 60 + 22, .62, 'url(#gPetal2)');
+  s += '<circle r="8" fill="#8E9340"/>';
+  for (let k = 0; k < 7; k++) s += `<circle cx="${f1(Math.cos(k)*4)}" cy="${f1(Math.sin(k)*4)}" r="2" fill="${k % 2 ? '#E9D86C' : '#B7B24A'}"/>`;
+  return s + '</g>';
+}
+const svg = (cls, w, h2_, body) => `<svg class="d ${cls}" width="${w}" height="${h2_}" viewBox="0 0 ${w} ${h2_}" aria-hidden="true">${body}</svg>`;
+function buildDecor(){
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gPetal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7F1428"/><stop offset="1" stop-color="#C13A52"/></linearGradient>
+    <linearGradient id="gPetal2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A32239"/><stop offset="1" stop-color="#D4566B"/></linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2F6636"/><stop offset="1" stop-color="#5B9A5A"/></linearGradient>
+    <linearGradient id="gHolly" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F5128"/><stop offset="1" stop-color="#4A8A4C"/></linearGradient>
+    <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A5C"/><stop offset="1" stop-color="#7A4A2C"/></linearGradient>
+    <radialGradient id="gBerry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F0707F"/><stop offset=".55" stop-color="#C2263E"/><stop offset="1" stop-color="#85122A"/></radialGradient>
+  </defs></svg>`;
+  return defs
+    + svg('d-tl', 270, 290, pine(70, 20, 32, 210, 1) + pine(78, 88, 52, 170, 2) + cone(150, 44, -16, .72))
+    + svg('d-tr', 250, 230, poin(170, 80, .85, 12) + holly(250, 40, 160, 100, 24))
+    + svg('d-mr', 250, 150, pine(245, 40, 168, 210, 3))
+    + svg('d-ml', 220, 140, berries(0, 70, -8, 190, 5))
+    + svg('d-bl', 270, 210, holly(140, 150, -160, 130, 30) + holly(140, 150, -118, 120, 28) + holly(145, 155, 170, 120, 26) + berry(150, 128, 12) + berry(168, 142, 11) + berry(142, 146, 11))
+    + svg('d-br', 250, 200, pine(250, 150, 198, 190, 4) + berries(250, 132, 202, 150, 6));
+}
+document.getElementById('decor').innerHTML = buildDecor(); // static, trusted markup
 
 function confetti(n=44){
-  const cols = ['#E2492B','#2F8A52','#8DB4DA','#F2A7C3','#D9A93B'];
+  const cols = ['#B43A52','#35633A','#FBEEDD','#E58AA0','#D9A93B'];
   for (let i=0;i<n;i++){
     const e = h('div',{class:'confetti'});
     e.style.background = cols[i%4];
@@ -329,7 +394,7 @@ async function hostView(){
 }
 
 function hostSetup(err){
-  const nameIn = h('input',{type:'text',placeholder:'Office Secret Santa 🎄',value:setup.name});
+  const nameIn = h('input',{type:'text',placeholder:'Secret Santa at Trail',value:setup.name});
   const budgetIn = h('input',{type:'number',inputmode:'numeric',min:'1',placeholder:'500',value:setup.budget});
   const dateIn = h('input',{type:'date',value:setup.date});
   const namesIn = h('textarea',{placeholder:'Asha, asha@company.com\nRohan, rohan@company.com\nMeera, meera@company.com\n(one person per line; the email is optional)'});
@@ -372,7 +437,7 @@ function hostSetup(err){
     if (ns.length < 3) return showErr(h('div',{class:'error'},h('b',{},'Add more people'),'A Secret Santa needs at least 3 people.'));
     showErr(null);
     const emails = {}; parsePeople(namesIn.value).forEach(p => { if (p.email) emails[p.name] = p.email; });
-    runDraw(nameIn.value.trim() || 'Secret Santa', budget, dateIn.value, ns, setup.blocks, showErr, emails);
+    runDraw(nameIn.value.trim() || 'Secret Santa at Trail', budget, dateIn.value, ns, setup.blocks, showErr, emails);
   };
 
   mount(
@@ -476,7 +541,7 @@ function hostDrawn(creds, ov0){
   };
   const render = (o) => {
     people = o.people;
-    title.textContent = '🎄 ' + o.event.name;
+    title.textContent = /^secret santa( at trail)?$/i.test(o.event.name.trim()) ? '' : o.event.name;
     subtitle.textContent = `${money(o.event.budget)} budget · gifts on ${fmtDate(o.event.date)}`;
     listBox.replaceChildren(...people.map(p => {
       const holder = h('div',{style:'width:100%'});
@@ -686,8 +751,8 @@ async function participantView(token){
   matchPanel.append(box, boxHint);
 
   mount(
-    h('h1',{},'🎅 Hi, '+me.name+'!'),
-    h('p',{class:'sub'}, evt.name || 'Secret Santa'),
+    h('h1',{},'Hi, '+me.name+'!'),
+    h('p',{class:'sub'}, evt.name || 'Secret Santa at Trail'),
     matchPanel,
     h('div',{class:'card'},
       h('h2',{},'🚪 Slip a hint under their door'),
